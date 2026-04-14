@@ -1,0 +1,48 @@
+# Java / Maven
+backend/target/
+*.class
+*.log
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Maven wrapper
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+
+# Environment Files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/src/main/resources/application-local.properties
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+
+# OS Junk
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Database
+*.sql
+*.db
+local_db_dump/
