@@ -80,6 +80,71 @@ Thaalika/
 
 ---
 
+Also add a special README section:
+
+# 🔧 Debugging Lessons & Common Setup Errors
+
+Document the real errors faced during development and how they were solved.
+
+Include these exact issues:
+
+## 1) Lombok + Maven Build Failure
+Problem:
+- getters/setters/builders missing
+- annotation processing not working
+- build failed on DTOs/entities
+
+Fix:
+- added maven-compiler-plugin
+- configured annotationProcessorPaths
+- upgraded Lombok to 1.18.36
+- fixed JDK 22 compatibility
+
+## 2) Boolean Field Naming Bug
+Problem:
+- `isOpen` generated incorrect Lombok methods
+- service layer expected `isOpen()` / `setOpen()`
+
+Fix:
+- renamed field to `open`
+- preserved API contract using `@JsonProperty("isOpen")`
+
+## 3) JPA Entity Lombok Proxy Issue
+Problem:
+- `@Data` caused lazy loading + proxy equality issues
+
+Fix:
+- replaced with:
+  - `@Getter`
+  - `@Setter`
+  - `@Builder`
+  - constructors
+
+## 4) MySQL Authentication Error
+Problem:
+- `Access denied for user 'root'@'localhost'`
+- Spring Boot startup failed
+- EntityManagerFactory failed
+
+Fix:
+- corrected:
+  spring.datasource.password=password
+- verified local MySQL root credentials
+- application started successfully
+
+## 5) Maven Command Not Found
+Problem:
+- `mvn` not recognized in PowerShell
+
+Fix:
+- used VS Code bundled Maven path:
+  C:\Users\VINAYAK OJHA\.vscode\extensions\oracle.oracle-java-25.1.0\nbcode\java\maven\bin\mvn.cmd
+
+Purpose of section:
+- help future setup
+- help recruiters see debugging ability
+- help remember recurring environment issues
+
 ## 👨‍💻 Author
 **VINAYAK OJHA** - [GitHub](https://github.com/your-username)
 
